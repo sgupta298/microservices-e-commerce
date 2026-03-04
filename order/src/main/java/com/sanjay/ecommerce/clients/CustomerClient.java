@@ -10,7 +10,8 @@ import java.util.Optional;
 
 @FeignClient(
         name = "customer-service",
-        url = "${application.config.customer-url}"
+        url = "${application.config.customer-url}",
+        fallback = CustomerClientFallback.class
 )
 public interface CustomerClient {
     @GetMapping("/{customer-id}")

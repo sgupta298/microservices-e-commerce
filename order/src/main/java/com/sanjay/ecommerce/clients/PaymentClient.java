@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @FeignClient(
         name = "product-service",
-        url = "${application.config.payment-url}"
+        url = "${application.config.payment-url}",
+        fallback = PaymentClientFallback.class
 )
 public interface PaymentClient {
     @PostMapping
